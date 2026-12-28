@@ -10,5 +10,7 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
+    // Local chat backend, see docs/08-deployment/vercel.md
+    server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
   },
 });

@@ -1,5 +1,6 @@
 import { buildGroundedContext } from "../rag/contextBuilder";
 import { generateGroundedResponse } from "../rag/groundedResponder";
+import { streamPortfolioAnswer } from "./portfolioApi";
 import { getProviderAdapter } from "./providerRegistry";
 import type { LLMProviderId, ProviderMessage } from "./types";
 import type { SourceCitation } from "@/types/rag";
@@ -35,8 +36,15 @@ export async function executeChatStream(
   // 1. Build grounded context from local portfolio documents
   const { citations, contextPrompt } = buildGroundedContext(userQuery, 3);
 
-  // 2. If no valid API key is present, fallback immediately to local grounded responder
+  // 2. Without a visitor key, ask the site's backend; if it fails, answer from local data
   if (!apiKey || !apiKey.trim()) {
+    try {
+      const content = await streamPortfolioAnswer({ message: userQuery, history, signal, onToken });
+      return { content, citations };
+    } catch (error) {
+      if (signal?.aborted) throw error;
+    }
+
     const localResult = generateGroundedResponse(userQuery);
     return {
       content: localResult.content,

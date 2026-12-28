@@ -1,7 +1,7 @@
 # Vercel Deployment
 
 ## Hosting model
-Vercel hosts the generated static site as the project `azeem-portfolio`. The site was moved from GitHub Pages on 2026-12-28 (ADR-007). Astro still uses `output: 'static'`; there are no server routes or functions yet.
+Vercel hosts the generated static site as the project `azeem-portfolio`. The site was moved from GitHub Pages on 2026-12-28 (ADR-007). Astro uses `output: 'static'`. The one server function is the FastAPI chat backend: `api/chat.py` loads the app from `backend/`.
 
 ## How a deploy works
 1. A push to `main` starts a production deploy. Other branches get their own preview URL.
@@ -20,5 +20,11 @@ DNS is managed at Namecheap.
 
 `www` redirects to `azeemahmad.me`. `site` in `astro.config.mjs` holds the public URL and `base` is `/`. The MX and TXT records are for email and site verification: do not change them for hosting.
 
+## Chat backend
+- Local setup: `uv venv --python 3.12 .venv && uv pip install --python .venv -r requirements-dev.txt`
+- Run it: `.venv/bin/python -m uvicorn backend.main:app --env-file .env`, then `npm run dev`. Astro forwards `/api` to it. If it is not running, the chat uses local answers.
+- Test it: `.venv/bin/python -m pytest backend`
+- `GEMINI_MODEL` optionally overrides the first-choice model. Limits are in `backend/config.py`.
+
 ## Secrets
-Store keys as environment variables in Vercel, and locally in `.env` (ignored by Git). Never give a secret a `PUBLIC_` prefix: Astro puts those in the browser bundle. The static site needs no secrets.
+Store keys as environment variables in Vercel, and locally in `.env` (ignored by Git). Never give a secret a `PUBLIC_` prefix: Astro puts those in the browser bundle. The chat backend needs `GEMINI_API_KEY`.

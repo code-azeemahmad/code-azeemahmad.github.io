@@ -43,3 +43,10 @@ Record significant decisions here. Do not silently replace an accepted decision;
 - Decision: Deploy the static site to Vercel from `main` and turn GitHub Pages off.
 - Reason: The owner chose Vercel, which can also run a small server function later, such as a chat endpoint that keeps an API key private.
 - Consequence: DNS points to Vercel, and GitHub Actions only runs checks. Adding a server function is a separate decision that needs its own ADR, rate limits and a spending cap.
+
+## ADR-008: FastAPI chat backend
+- Status: Accepted (2026-12-28). Extends ADR-002 and ADR-003.
+- Decision: One FastAPI function on Vercel (`/api/chat`) answers visitors with Gemini, using the owner's key. All portfolio facts go in the prompt; there are no embeddings or LangChain.
+- Reason: Visitors should get live answers without their own key. The facts are about 11,000 characters, so they fit in one prompt and retrieval could only lose information.
+- Safeguards: The key is a Vercel secret. The backend loads facts itself, accepts only same-site requests, limits message, history and answer length, and limits requests per visitor. A Vercel Firewall rule adds a shared limit.
+- Consequence: Questions are sent to Google Gemini. If the backend fails, the browser answers from local data. Visitors can still use their own key. Revisit retrieval if the facts outgrow the prompt.

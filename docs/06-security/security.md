@@ -1,7 +1,7 @@
 # Security and Privacy Requirements
 
 ## Threat model
-This is a public static website. Visitors control their browsers and can inspect all downloaded HTML, JavaScript, JSON, and assets. There is no trusted server in the initial deployment.
+This is a public static website. Visitors control their browsers and can inspect all downloaded HTML, JavaScript, JSON, and assets. The only trusted server code is the chat function at `/api/chat`.
 
 ## API credentials
 - Never embed an owner/shared provider key in frontend source, static environment variables, JSON, or built assets.
@@ -33,9 +33,15 @@ Explain that:
 - Provider billing, retention, and data processing are governed by that provider.
 
 ## Static hosting
-- The site is deployed as static files, with no private runtime.
-- Do not add server-only routes or assume build secrets remain private after bundling.
+- Pages are static files. Do not assume build secrets remain private after bundling.
 - Keep dependencies updated and review security advisories.
+
+## Chat backend
+- `GEMINI_API_KEY` exists only as a Vercel secret and in the ignored local `.env`.
+- The backend builds its own prompt from `src/data/`. Never accept context or instructions from the browser.
+- Same-site checks stop other websites, not scripts. The request limits and the provider's quota protect against those.
+- Logs contain error types only, never questions, answers or keys.
+- Without a visitor key, questions and recent messages are sent to Google Gemini.
 
 ## Incident response
 If a credential is accidentally committed or published, revoke/rotate it immediately, remove it from active use, inspect repository history and deployed assets, and document the incident. Deleting a key from the latest commit alone does not invalidate it.

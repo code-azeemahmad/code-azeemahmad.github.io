@@ -21,7 +21,8 @@
 | State | React hooks | Default state management |
 | Optional state library | Zustand | Add only if state complexity justifies it |
 | Persistence | localStorage | Browser-local conversations/settings |
-| Hosting | Vercel | Static deployment |
+| Hosting | Vercel | Static site and one Python function |
+| Chat backend | FastAPI, google-genai | Live answers from Gemini at `/api/chat` |
 
 ## Dependency selection rules
 - Check current official documentation and package compatibility before installing.

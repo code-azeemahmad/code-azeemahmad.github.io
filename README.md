@@ -2,7 +2,7 @@
 
 A modern, static-first, ChatGPT-inspired conversational portfolio website built with **Astro 7**, **React 19 Islands**, **TypeScript**, and **Tailwind CSS v4**.
 
-Hosted as a static site on **Vercel** with **zero server backends**, **zero databases**, and strict client-side privacy.
+Hosted as a static site on **Vercel** with one small **FastAPI** function for live AI answers and **no database**.
 
 🌐 **Live URL:** [https://azeemahmad.me](https://azeemahmad.me)  
 📦 **Repository:** [code-azeemahmad.github.io](https://github.com/code-azeemahmad/code-azeemahmad.github.io)
@@ -56,6 +56,7 @@ Hosted as a static site on **Vercel** with **zero server backends**, **zero data
 | **Markdown & Formatting** | [react-markdown](https://github.com/remarkjs/react-markdown), [remark-gfm](https://github.com/remarkjs/remark-gfm) |
 | **In-Browser RAG** | [Fuse.js](https://www.fusejs.io/) (Fuzzy search and retrieval ranking) |
 | **Language & Tooling** | TypeScript 5.7+ (strict mode), Node.js 22+, tsx |
+| **Chat backend** | [FastAPI](https://fastapi.tiangolo.com/) with Google Gemini, with local answers as fallback |
 | **Deployment** | [Vercel](https://vercel.com/), deployed from `main` |
 
 ---

@@ -300,9 +300,7 @@ export function ChatApplication() {
             note={
               isHome
                 ? undefined
-                : isLive
-                  ? "AI answers can be wrong. Please double-check them."
-                  : "Answers come from Azeem's portfolio."
+                : "AI answers can be wrong. Please double-check them."
             }
           />
 

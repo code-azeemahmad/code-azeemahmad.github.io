@@ -9,6 +9,7 @@ import "./rag-evaluation.test.ts";
 import "./projects.test.ts";
 import "./contact.test.ts";
 import "./skills.test.ts";
+import "./portfolio-api.test.ts";
 
 console.log("\n==================================================");
 console.log("ALL TESTS COMPLETED SUCCESSFULLY (100% PASSED)");

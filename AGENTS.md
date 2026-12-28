@@ -19,9 +19,9 @@ For a task in a specific area, also read its relevant document under `docs/`.
 1. Astro owns static pages, routing, layouts, SEO, and static content.
 2. React owns the interactive chat workspace. Keep the main chat workspace as one React island unless there is a documented reason to split it.
 3. Use TypeScript and preserve strict typing.
-4. Keep the site deployable as static output on Vercel.
-5. Do not add a backend, database, authentication server, Docker stack, or server-only API routes.
-6. Do not add PostgreSQL, pgvector, Qdrant, Redis, SQLAlchemy, FastAPI, LangChain, or LlamaIndex unless the owner explicitly changes the architecture.
+4. Keep the pages as static output on Vercel. The site must still answer from local data when the chat backend is unavailable.
+5. The only backend is the FastAPI chat function (`backend/`, served at `/api/chat`, ADR-008). Do not add a database, authentication server, Docker stack, or other server routes.
+6. Do not add PostgreSQL, pgvector, Qdrant, Redis, SQLAlchemy, LangChain, or LlamaIndex unless the owner explicitly changes the architecture.
 7. Store portfolio facts in source-controlled Markdown/JSON content. Do not fabricate personal facts.
 8. Keep featured conversations as immutable templates. Continuing one creates a separate visitor-owned conversation.
 9. Store visitor conversations locally. Do not describe local browser storage as account-based or secure isolation.

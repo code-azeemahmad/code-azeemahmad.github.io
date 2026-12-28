@@ -111,8 +111,8 @@ export function SettingsModal({
           </div>
 
           <p className="text-xs text-muted leading-relaxed">
-            By default, the portfolio answers questions accurately using local knowledge retrieval.
-            To enable dynamic live streaming with modern reasoning models, choose a provider below.
+            By default, your questions are sent to Google Gemini, which answers using Azeem's portfolio.
+            To use your own AI provider instead, choose one below and add your key.
           </p>
 
           {/* Provider Selection */}

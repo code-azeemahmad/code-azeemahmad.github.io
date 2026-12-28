@@ -3,6 +3,7 @@
 Record notable user-visible changes, architecture changes, and release milestones. Keep entries newest first.
 
 ## Unreleased
+- The chat now gives live AI answers from Gemini through a FastAPI backend, with no key needed from visitors. It falls back to the built-in answers if the backend is unavailable.
 - Moved hosting from GitHub Pages to Vercel, keeping `azeemahmad.me`. Vercel runs the tests before each deploy; GitHub Actions now only runs checks.
 - Replaced the skills with Azeem's current list, grouped by area. General skills questions now return every group, and project answers no longer end with an unrelated tools list.
 - New headline and tagline on the home screen. Added email, phone, LinkedIn, X, Instagram and YouTube to the contact topic and the assistant's answers, and removed the contact placeholders.
