@@ -13,17 +13,17 @@ export function Badge({
 }: BadgeProps) {
   const variantStyles = {
     // Default badge-pill: cream surface-card with hairline border
-    default: "bg-[#efe9de] text-[#141413] border-[#e6dfd8]",
+    default: "bg-surface-card text-ink border-hairline",
     // Signature coral badge: primary coral with white text
-    coral: "bg-[#cc785c] text-white border-transparent uppercase tracking-wider text-[11px]",
+    coral: "bg-primary text-on-primary border-transparent uppercase tracking-wider text-[11px]",
     // Soft cream secondary
-    secondary: "bg-[#f5f0e8] text-[#3d3d3a] border-[#e6dfd8]",
+    secondary: "bg-surface-soft text-body border-hairline",
     // Minimal outline
-    outline: "border-[#e6dfd8] bg-transparent text-[#6c6a64]",
+    outline: "border-hairline bg-transparent text-muted",
     // Semantic success
-    success: "bg-[#5db872]/15 text-[#246b38] border-[#5db872]/30",
+    success: "bg-olive/15 text-body-strong border-olive/30",
     // Accent teal
-    teal: "bg-[#5db8a6]/15 text-[#276e60] border-[#5db8a6]/30",
+    teal: "bg-olive/15 text-body-strong border-olive/30",
   };
 
   return (

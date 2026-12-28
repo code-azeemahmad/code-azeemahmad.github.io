@@ -2,49 +2,57 @@
 
 :root {
   /* Default: Dark Theme (Claude Dark Product Chrome) */
-  --theme-canvas: #181715;
-  --theme-surface-soft: #141413;
-  --theme-surface-card: #252320;
-  --theme-surface-card-hover: #2e2b27;
-  --theme-surface-strong: #33302a;
-  --theme-hairline: #33302a;
-  --theme-hairline-soft: #282622;
+  --theme-canvas: #262624;
+  --theme-surface-soft: #1f1e1d;
+  --theme-surface-card: #30302d;
+  --theme-surface-card-hover: #393835;
+  --theme-surface-strong: #3d3c38;
+  --theme-hairline: #3e3d39;
+  --theme-hairline-soft: #363531;
   --theme-ink: #faf9f5;
-  --theme-body: #d4cbbe;
-  --theme-body-strong: #ede7dd;
-  --theme-muted: #a09d96;
-  --theme-muted-soft: #807d76;
-  --theme-primary: #cc785c;
-  --theme-primary-active: #a9583e;
-  --theme-primary-disabled: #3d3a35;
-  --theme-code-bg: #141413;
-  --theme-code-header: #1f1e1b;
-  --theme-scrollbar-thumb: #33302a;
-  --theme-scrollbar-hover: #454139;
+  --theme-body: #dcd7cc;
+  --theme-body-strong: #ede9e0;
+  --theme-muted: #b5b1a7;
+  --theme-muted-soft: #aca89e;
+  --theme-primary: #dd8262;
+  --theme-primary-active: #eb9d81;
+  --theme-primary-disabled: #4a4640;
+  --theme-code-bg: #1d1c1a;
+  --theme-code-header: #262624;
+  --theme-scrollbar-thumb: #4a4843;
+  --theme-scrollbar-hover: #5d5a54;
+  --theme-on-primary: #1d1c1a;
+  --theme-olive: #a9bd8b;
+  --theme-amber: #e3b06c;
+  --theme-error: #f09a90;
 }
 
 html[data-theme="light"],
 html.light {
   /* Light Theme (Claude Warm Cream Editorial) */
   --theme-canvas: #faf9f5;
-  --theme-surface-soft: #f5f0e8;
-  --theme-surface-card: #efe9de;
-  --theme-surface-card-hover: #e8e0d2;
-  --theme-surface-strong: #e8e0d2;
-  --theme-hairline: #e6dfd8;
-  --theme-hairline-soft: #ebe6df;
-  --theme-ink: #141413;
-  --theme-body: #3d3d3a;
-  --theme-body-strong: #252523;
-  --theme-muted: #6c6a64;
-  --theme-muted-soft: #8e8b82;
-  --theme-primary: #cc785c;
-  --theme-primary-active: #a9583e;
-  --theme-primary-disabled: #e6dfd8;
-  --theme-code-bg: #181715;
-  --theme-code-header: #1f1e1b;
-  --theme-scrollbar-thumb: #e6dfd8;
-  --theme-scrollbar-hover: #d4cbbe;
+  --theme-surface-soft: #f5f4ed;
+  --theme-surface-card: #ffffff;
+  --theme-surface-card-hover: #f5f3ec;
+  --theme-surface-strong: #ebe8dd;
+  --theme-hairline: #e3e0d5;
+  --theme-hairline-soft: #e9e5d9;
+  --theme-ink: #191917;
+  --theme-body: #3d3c38;
+  --theme-body-strong: #282724;
+  --theme-muted: #66635b;
+  --theme-muted-soft: #67645c;
+  --theme-primary: #a84c2a;
+  --theme-primary-active: #8b3c1f;
+  --theme-primary-disabled: #e4dccf;
+  --theme-code-bg: #262624;
+  --theme-code-header: #30302d;
+  --theme-scrollbar-thumb: #d8d2c3;
+  --theme-scrollbar-hover: #c2bbaa;
+  --theme-on-primary: #ffffff;
+  --theme-olive: #596d3e;
+  --theme-amber: #8a5a16;
+  --theme-error: #b03a32;
 }
 
 @theme {
@@ -59,20 +67,26 @@ html.light {
   --color-body-strong: var(--theme-body-strong);
   --color-muted: var(--theme-muted);
   --color-muted-soft: var(--theme-muted-soft);
-  --color-primary: #cc785c;
-  --color-primary-active: #a9583e;
+  --color-primary: var(--theme-primary);
+  --color-primary-active: var(--theme-primary-active);
   --color-primary-disabled: var(--theme-primary-disabled);
-  --color-on-primary: #ffffff;
+  --color-on-primary: var(--theme-on-primary);
+  /* Buttons and icons only: too light for small text */
+  --color-brand: #c6613f;
+  --color-code: var(--theme-code-bg);
+  --color-code-header: var(--theme-code-header);
+  --color-olive: var(--theme-olive);
+  --color-amber: var(--theme-amber);
   --color-on-dark: #faf9f5;
   --color-on-dark-soft: #a09d96;
   --color-accent-teal: #5db8a6;
   --color-accent-amber: #e8a55a;
   --color-success: #5db872;
   --color-warning: #d4a017;
-  --color-error: #c64545;
+  --color-error: var(--theme-error);
 
-  --font-serif: "Copernicus", "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
-  --font-sans: "StyreneB", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader", "Tiempos Headline", Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk", "StyreneB", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -91,7 +105,7 @@ html.light {
     padding: 0;
     background-color: var(--theme-canvas);
     color: var(--theme-ink);
-    font-family: "StyreneB", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Hanken Grotesk", "StyreneB", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -99,9 +113,10 @@ html.light {
 
   /* Editorial display headings */
   h1, h2, h3, .font-serif {
-    font-family: "Copernicus", "Tiempos Headline", "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
-    letter-spacing: -0.02em;
+    font-family: "Newsreader", "Tiempos Headline", Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
     font-weight: 400;
+    font-optical-sizing: auto;
   }
 
   /* Custom subtle scrollbars matching active theme */
@@ -123,15 +138,27 @@ html.light {
     background: var(--theme-scrollbar-hover);
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Lets scrolling content fade out above the composer instead of being cut off */
+@utility fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent);
 }

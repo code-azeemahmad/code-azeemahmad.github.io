@@ -587,3 +587,14 @@ When photography is used (rare — mostly testimonials), avatars crop to perfect
 - Form validation states beyond `{component.text-input-focused}` are not extracted — error / success states would need a sign-up or feedback flow to confirm.
 - The actual Claude product surface (claude.ai chat interface) shares some tokens with the marketing site but adds many product-specific components (chat bubbles, message tools, file upload chips, conversation history sidebar) that are out of scope for this marketing-surface document.
 - The "agent" / "computer use" demo cards on certain pages display animated Claude controlling a browser — the static screenshot doesn't fully capture the animation chrome.
+
+## How this portfolio applies it
+
+The site follows the layout of the claude.ai app, under Azeem's own name, photo and "A" icon. It does not use Anthropic's logo. Tokens live in `src/styles/global.css`.
+
+- **No sparkles, stars or emojis** in the interface.
+- **Home:** photo, greeting, message box, then a row of small topic buttons, all centred.
+- **Chat:** questions sit in a soft bubble on the right. Answers are plain serif text on the page, with no bubble or avatar.
+- **Sidebar:** new chat, search, topics, then recent chats as plain text. Icons are grey.
+- **Coral** (`#c6613f`) is kept for the new chat and send buttons, and a readable tint of it for links and focus rings.
+- **Type:** Newsreader for the greeting and answers, Hanken Grotesk for the interface, JetBrains Mono for code.

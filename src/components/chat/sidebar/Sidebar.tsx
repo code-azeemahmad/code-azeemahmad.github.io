@@ -2,9 +2,8 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
-import { SpikeMark } from "@/components/ui/SpikeMark";
 import {
-  MessageSquarePlus,
+  Plus,
   PanelLeftClose,
   PanelLeftOpen,
   User,
@@ -13,8 +12,6 @@ import {
   Wrench,
   Mail,
   Settings,
-  Sparkles,
-  MessageSquare,
   Search,
   Trash2,
   Pencil,
@@ -139,25 +136,18 @@ export function Sidebar({
         aria-label="Chat sidebar"
       >
         {/* Top Header */}
-        <div className="flex h-14 items-center justify-between px-3 border-b border-hairline">
+        <div className="flex h-14 items-center justify-between px-3">
           {!isCollapsed && (
-            <div className="flex items-center gap-2.5 overflow-hidden px-1">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-card border border-hairline text-primary">
-                <SpikeMark className="h-4 w-4" />
-              </div>
-              <div className="flex flex-col truncate">
-                <span className="font-serif text-sm font-medium text-ink truncate tracking-tight">
-                  Azeem Ahmad
-                </span>
-              </div>
-            </div>
+            <span className="truncate px-2 pt-0.5 font-serif text-xl font-medium tracking-tight text-ink">
+              Azeem Ahmad
+            </span>
           )}
 
           <Button
             variant="ghost"
             size="icon"
             onClick={onToggleCollapse}
-            className="h-8 w-8 text-muted hover:text-ink hover:bg-surface-card"
+            className="h-8 w-8 text-muted hover:text-ink hover:bg-surface-cream-strong/60"
             title={isMobile ? "Close menu" : isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             aria-label={isMobile ? "Close menu" : isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
@@ -172,38 +162,40 @@ export function Sidebar({
         </div>
 
         {/* New Chat Action */}
-        <div className="p-2.5 space-y-2">
-          <Button
-            variant="secondary"
+        <div className="space-y-0.5 px-2.5 pb-1 pt-1">
+          <button
+            type="button"
             onClick={onNewChat}
             className={cn(
-              "w-full justify-start gap-2.5 rounded-lg border border-hairline bg-canvas hover:bg-surface-card text-ink shadow-sm transition-colors",
+              "flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg px-1.5 text-sm font-medium text-ink transition-colors hover:bg-surface-cream-strong/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
               isCollapsed && "justify-center px-0"
             )}
-            title="New conversation"
-            aria-label="Start new conversation"
+            title="New chat"
+            aria-label="New chat"
           >
-            <MessageSquarePlus className="h-4 w-4 text-primary shrink-0" />
-            {!isCollapsed && (
-              <span className="text-xs font-medium">New Conversation</span>
-            )}
-          </Button>
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+              <Plus className="size-4" />
+            </span>
+            {!isCollapsed && <span>New chat</span>}
+          </button>
 
           {/* Search Input (visible when not collapsed) */}
           {!isCollapsed && (
             <div className="relative">
-              <Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-soft" />
+              <Search className="absolute left-2.5 top-2.5 size-4 text-muted" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search conversations..."
-                className="w-full rounded-lg border border-hairline bg-canvas py-1.5 pl-8 pr-7 text-xs text-ink placeholder:text-muted-soft focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 transition-colors"
+                placeholder="Search chats"
+                aria-label="Search chats"
+                className="h-9 w-full rounded-lg border border-transparent bg-transparent pl-10 pr-7 text-sm text-ink placeholder:text-body hover:bg-surface-cream-strong/60 focus:border-hairline focus:bg-canvas focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-colors"
               />
               {searchQuery && (
                 <button
                   onClick={() => onSearchChange("")}
-                  className="absolute right-2 top-2 text-muted-soft hover:text-ink"
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-2.5 text-muted-soft hover:text-ink"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -213,17 +205,10 @@ export function Sidebar({
         </div>
 
         {/* Scrollable Middle Area */}
-        <div className="flex-1 overflow-y-auto px-2 py-1 space-y-4">
+        <div className="flex-1 overflow-y-auto px-2.5 py-1 space-y-5">
           {/* Featured Topics Section */}
           <div>
-            {!isCollapsed && (
-              <div className="flex items-center justify-between px-2 py-1 text-[11px] font-medium tracking-wider uppercase text-muted">
-                <span>Featured Topics</span>
-                <Sparkles className="h-3 w-3 text-primary" />
-              </div>
-            )}
-
-            <nav className="mt-1 space-y-0.5" aria-label="Featured portfolio topics">
+            <nav className="space-y-0.5" aria-label="Featured portfolio topics">
               {FEATURED_TOPICS.map((topic) => {
                 const Icon = topic.icon;
                 const isActive = activeTopicId === topic.id;
@@ -235,27 +220,15 @@ export function Sidebar({
                     title={`${topic.title}: ${topic.description}`}
                     aria-label={topic.title}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary",
+                      "flex h-9 w-full items-center gap-3 rounded-lg px-2.5 text-left text-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       isActive
-                        ? "bg-surface-card text-ink font-medium border border-hairline shadow-xs"
-                        : "text-body hover:bg-surface-card hover:text-ink",
-                      isCollapsed && "justify-center px-0 py-2.5"
+                        ? "bg-surface-cream-strong text-ink"
+                        : "text-body hover:bg-surface-cream-strong/60 hover:text-ink",
+                      isCollapsed && "justify-center px-0"
                     )}
                   >
-                    <Icon
-                      className={cn(
-                        "h-4 w-4 shrink-0",
-                        isActive ? "text-primary" : "text-muted"
-                      )}
-                    />
-                    {!isCollapsed && (
-                      <div className="truncate">
-                        <div className="truncate leading-none">{topic.title}</div>
-                        <div className="text-[10px] text-muted truncate mt-0.5">
-                          {topic.description}
-                        </div>
-                      </div>
-                    )}
+                    <Icon className="size-4 shrink-0 text-muted" />
+                    {!isCollapsed && <span className="truncate">{topic.title}</span>}
                   </button>
                 );
               })}
@@ -265,12 +238,12 @@ export function Sidebar({
           {/* Conversation History Section */}
           {!isCollapsed && (
             <div>
-              <div className="flex items-center justify-between px-2 py-1 text-[11px] font-medium tracking-wider uppercase text-muted">
-                <span>Chat History</span>
+              <div className="flex items-center justify-between px-2 py-1 text-xs font-medium text-muted">
+                <span>Recents</span>
                 {conversations.some((c) => !c.isPreloaded) && (
                   <button
                     onClick={() => setConfirmClearOpen(true)}
-                    className="text-[10px] text-muted-soft hover:text-[#c64545] transition-colors cursor-pointer"
+                    className="text-xs text-muted hover:text-error transition-colors cursor-pointer"
                     title="Clear visitor conversations"
                   >
                     Clear
@@ -310,50 +283,42 @@ export function Sidebar({
                     return (
                       <div
                         key={conv.id}
-                        onClick={() => onSelectConversation(conv.id)}
                         className={cn(
-                          "group relative flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs transition-colors cursor-pointer",
+                          "group flex h-9 w-full items-center rounded-lg text-sm transition-colors focus-within:ring-2 focus-within:ring-transparent has-[:focus-visible]:ring-primary",
                           isActive
-                            ? "bg-surface-card text-ink font-medium border border-hairline shadow-xs"
-                            : "text-body hover:bg-surface-card hover:text-ink"
+                            ? "bg-surface-cream-strong text-ink"
+                            : "text-body hover:bg-surface-cream-strong/60 hover:text-ink"
                         )}
                       >
-                        <div className="flex items-center gap-2 truncate pr-2">
-                          <MessageSquare
-                            className={cn(
-                              "h-3.5 w-3.5 shrink-0",
-                              isActive ? "text-primary" : "text-muted-soft"
-                            )}
-                          />
-                          <span className="truncate">{conv.title}</span>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onSelectConversation(conv.id)}
+                          aria-current={isActive ? "true" : undefined}
+                          className="h-full min-w-0 flex-1 cursor-pointer truncate px-2.5 text-left focus-visible:outline-none"
+                        >
+                          {conv.title}
+                        </button>
 
-                        {conv.isPreloaded ? (
-                          <span
-                            className="shrink-0 text-muted-soft/60 flex items-center pr-1"
-                            title="Preloaded portfolio chat (cannot be deleted)"
-                            aria-label="Preloaded portfolio chat"
-                          >
-                            <Sparkles className="h-2.5 w-2.5 text-primary/70" />
-                          </span>
-                        ) : (
-                          /* Action buttons on hover for visitor chats */
-                          <div className="hidden group-hover:flex items-center gap-1 shrink-0 bg-surface-card pl-1 rounded">
+                        {/* Visitor chats can be renamed and deleted; preloaded ones cannot */}
+                        {!conv.isPreloaded && (
+                          <div className="flex w-0 shrink-0 items-center overflow-hidden group-focus-within:w-auto group-focus-within:pr-1.5 group-hover:w-auto group-hover:pr-1.5 pointer-coarse:w-auto pointer-coarse:pr-1.5">
                             <button
+                              type="button"
                               onClick={(e) => handleStartRename(e, conv)}
-                              className="p-1 text-muted hover:text-ink transition-colors"
+                              className="cursor-pointer p-1.5 text-muted transition-colors hover:text-ink"
                               title="Rename"
                               aria-label={`Rename ${conv.title}`}
                             >
-                              <Pencil className="h-3 w-3" />
+                              <Pencil className="size-3.5" />
                             </button>
                             <button
+                              type="button"
                               onClick={(e) => handleDelete(e, conv.id)}
-                              className="p-1 text-muted hover:text-[#c64545] transition-colors"
+                              className="cursor-pointer p-1.5 text-muted transition-colors hover:text-error"
                               title="Delete"
                               aria-label={`Delete ${conv.title}`}
                             >
-                              <Trash2 className="h-3 w-3" />
+                              <Trash2 className="size-3.5" />
                             </button>
                           </div>
                         )}
@@ -367,17 +332,17 @@ export function Sidebar({
         </div>
 
         {/* Bottom Profile & Settings Card */}
-        <div className="border-t border-hairline p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-surface-card transition-colors">
+        <div className="border-t border-hairline p-2.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] transition-colors">
           {!isCollapsed ? (
-            <div className="flex items-center justify-between rounded-lg bg-canvas p-2 border border-hairline">
+            <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2 overflow-hidden">
                 <img
                   src="/azeempic.jpeg"
                   alt="Azeem Ahmad"
-                  className="h-7 w-7 shrink-0 rounded-full object-cover object-[40%_20%] border border-primary"
+                  className="h-8 w-8 shrink-0 rounded-full object-cover object-[40%_20%]"
                 />
                 <div className="truncate">
-                  <div className="text-xs font-medium text-ink truncate">
+                  <div className="text-sm font-medium text-ink truncate">
                     Azeem Ahmad
                   </div>
                 </div>
@@ -388,14 +353,14 @@ export function Sidebar({
                     variant="ghost"
                     size="icon"
                     onClick={onToggleTheme}
-                    className="h-7 w-7 text-muted hover:text-ink hover:bg-surface-card"
+                    className="h-8 w-8 text-muted hover:text-ink hover:bg-surface-cream-strong/60"
                     title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
                     aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
                   >
                     {theme === "dark" ? (
-                      <Sun className="h-3.5 w-3.5 text-[#e8a55a]" />
+                      <Sun className="h-4 w-4" />
                     ) : (
-                      <Moon className="h-3.5 w-3.5 text-primary" />
+                      <Moon className="h-4 w-4" />
                     )}
                   </Button>
                 )}
@@ -403,11 +368,11 @@ export function Sidebar({
                   variant="ghost"
                   size="icon"
                   onClick={onOpenSettings}
-                  className="h-7 w-7 text-muted hover:text-ink hover:bg-surface-card"
+                  className="h-8 w-8 text-muted hover:text-ink hover:bg-surface-cream-strong/60"
                   title="Settings & AI Provider"
                   aria-label="Settings & AI Provider"
                 >
-                  <Settings className="h-3.5 w-3.5" />
+                  <Settings className="h-4 w-4" />
                 </Button>
               </div>
             </div>
@@ -416,7 +381,7 @@ export function Sidebar({
               <img
                 src="/azeempic.jpeg"
                 alt="Azeem Ahmad"
-                className="h-7 w-7 shrink-0 rounded-full object-cover object-[40%_20%] border border-primary mb-0.5"
+                className="h-7 w-7 shrink-0 rounded-full object-cover object-[40%_20%] mb-0.5"
                 title="Azeem Ahmad"
               />
               {onToggleTheme && (
@@ -424,14 +389,14 @@ export function Sidebar({
                   variant="ghost"
                   size="icon"
                   onClick={onToggleTheme}
-                  className="w-full text-muted hover:text-ink hover:bg-surface-card"
+                  className="w-full text-muted hover:text-ink hover:bg-surface-cream-strong/60"
                   title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
                   aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
                 >
                   {theme === "dark" ? (
-                    <Sun className="h-4 w-4 text-[#e8a55a]" />
+                    <Sun className="h-4 w-4" />
                   ) : (
-                    <Moon className="h-4 w-4 text-primary" />
+                    <Moon className="h-4 w-4" />
                   )}
                 </Button>
               )}
@@ -439,7 +404,7 @@ export function Sidebar({
                 variant="ghost"
                 size="icon"
                 onClick={onOpenSettings}
-                className="w-full text-muted hover:text-ink hover:bg-surface-card"
+                className="w-full text-muted hover:text-ink hover:bg-surface-cream-strong/60"
                 title="Settings & AI Provider"
                 aria-label="Settings & AI Provider"
               >

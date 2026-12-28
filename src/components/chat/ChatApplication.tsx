@@ -2,12 +2,10 @@ import * as React from "react";
 import { Sidebar } from "./sidebar/Sidebar";
 import { MobileDrawer } from "./sidebar/MobileDrawer";
 import { ChatHeader } from "./ChatHeader";
-import { WelcomeScreen } from "./welcome/WelcomeScreen";
+import { TopicShortcuts, WelcomeGreeting } from "./welcome/WelcomeScreen";
 import { ChatComposer } from "./input/ChatComposer";
 import { SettingsModal } from "./SettingsModal";
 import { MessageItem } from "./messages/MessageItem";
-import { SpikeMark } from "@/components/ui/SpikeMark";
-import { ArrowRight } from "lucide-react";
 import { getFeaturedChatById } from "@/data";
 import { useConversationManager } from "@/hooks/useConversationManager";
 import { useTheme } from "@/hooks/useTheme";
@@ -30,6 +28,7 @@ export function ChatApplication() {
 
   const abortControllerRef = React.useRef<AbortController | null>(null);
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
+  const scrollAreaRef = React.useRef<HTMLDivElement>(null);
 
   const {
     activeConversation,
@@ -50,12 +49,15 @@ export function ChatApplication() {
 
   const messages = activeConversation?.messages || [];
 
-  // Auto-scroll to bottom of conversation
+  // Preloaded chats open at their question; visitor chats follow the newest message
+  const isPreloadedChat = activeConversation?.isPreloaded === true;
   React.useEffect(() => {
-    if (messages.length > 0) {
+    if (isPreloadedChat) {
+      scrollAreaRef.current?.scrollTo({ top: 0 });
+    } else if (messages.length > 0) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages, isLoading]);
+  }, [messages, isLoading, isPreloadedChat, activeConversationId]);
 
   const handleToggleSidebar = () => {
     setIsSidebarCollapsed((prev) => !prev);
@@ -148,7 +150,7 @@ export function ChatApplication() {
 
         updateAssistantMessage(
           placeholderMsg.id,
-          `⚠️ **Provider Error**: ${errorMsg}\n\n*Check your API key in Settings or clear it to use the built-in verified portfolio responder.*`
+          `**Provider error**: ${errorMsg}\n\n*Check your API key in Settings or clear it to use the built-in verified portfolio responder.*`
         );
       }
     } finally {
@@ -161,6 +163,8 @@ export function ChatApplication() {
     ? getFeaturedChatById(activeConversation.featuredTopicId)
     : null;
 
+  const isHome = messages.length === 0;
+  const isLive = apiKey.trim() !== "";
   const currentProviderConfig = SUPPORTED_PROVIDERS[selectedProvider];
 
   return (
@@ -223,16 +227,14 @@ export function ChatApplication() {
       </MobileDrawer>
 
       {/* Main Conversation Workspace */}
-      <div className="flex flex-1 flex-col h-full overflow-hidden bg-canvas transition-colors">
+      <div
+        className="flex min-w-0 flex-1 flex-col overflow-hidden bg-canvas transition-colors"
+      >
         <ChatHeader
           title={activeConversation?.title || "New Conversation"}
           hasMessages={messages.length > 0}
-          isLiveAIEnabled={!!apiKey.trim()}
-          theme={theme}
-          onToggleTheme={toggleTheme}
           onOpenMobileMenu={() => setIsMobileDrawerOpen(true)}
           onNewChat={handleNewChat}
-          onOpenSettings={() => setIsSettingsOpen(true)}
           onExportMarkdown={() => exportActiveConversation("markdown")}
           onExportJson={() => exportActiveConversation("json")}
           onDeleteCurrentChat={
@@ -246,91 +248,66 @@ export function ChatApplication() {
           }
         />
 
-        {/* Message Scroll Area / Welcome Screen */}
-        <div className="flex-1 overflow-y-auto">
-          {messages.length === 0 ? (
-            <WelcomeScreen
-              onSelectPrompt={(prompt) => {
-                if (prompt.includes("project")) {
-                  handleSelectFeaturedTopic("projects");
-                } else if (
-                  prompt.includes("background") ||
-                  prompt.includes("About")
-                ) {
-                  handleSelectFeaturedTopic("about-me");
-                } else if (
-                  prompt.includes("skill") ||
-                  prompt.includes("Technologies")
-                ) {
-                  handleSelectFeaturedTopic("skills");
-                } else if (
-                  prompt.includes("contact") ||
-                  prompt.includes("Opportunities")
-                ) {
-                  handleSelectFeaturedTopic("contact");
-                } else {
-                  handleSendMessage(prompt);
-                }
-              }}
-            />
+        {/* The composer keeps its place in the tree, so it holds focus when a chat starts */}
+        <div className={`flex min-h-0 flex-1 flex-col ${isHome ? "overflow-y-auto" : ""}`}>
+          {isHome ? (
+            <WelcomeGreeting />
           ) : (
-            <div className="mx-auto max-w-3xl px-4 py-6 space-y-6">
+            <div ref={scrollAreaRef} className="min-h-0 flex-1 overflow-y-auto fade-bottom">
+          <div className="mx-auto max-w-3xl px-4 pt-4 pb-10 space-y-6">
               {messages.map((message) => (
                 <MessageItem key={message.id} message={message} />
               ))}
-
+  
               {isLoading && !messages[messages.length - 1]?.content && (
-                <div className="flex items-start gap-3.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-card border border-hairline text-primary shadow-xs">
-                    <SpikeMark className="h-4 w-4" />
-                  </div>
-                  <div className="rounded-xl border border-hairline bg-surface-card px-4 py-3 text-sm text-muted shadow-xs">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-                      <span>
-                        {apiKey
-                          ? `Streaming live response from ${currentProviderConfig.name}...`
-                          : "Searching portfolio knowledge base..."}
-                      </span>
-                    </span>
-                  </div>
-                </div>
+                <p className="animate-pulse font-serif text-[1.05rem] text-muted" role="status">
+                  {isLive
+                    ? `Waiting for ${currentProviderConfig.name}...`
+                    : "Searching the portfolio..."}
+                </p>
               )}
-
+  
               {/* Follow-up suggestions from active template */}
               {activeTemplate && activeTemplate.suggestedQuestions && (
-                <div className="pt-3">
-                  <div className="text-[11px] font-medium text-muted mb-2 uppercase tracking-wider">
-                    Suggested Questions
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {activeTemplate.suggestedQuestions.map((question, i) => (
-                      <button
-                        key={i}
-                        onClick={() => handleSendMessage(question)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface-card px-3 py-1.5 text-xs text-ink hover:bg-surface-cream-strong transition-colors cursor-pointer text-left shadow-xs font-normal"
-                      >
-                        <span>{question}</span>
-                        <ArrowRight className="h-3 w-3 text-primary" />
-                      </button>
-                    ))}
-                  </div>
+                <div className="border-t border-hairline pt-2">
+                  {activeTemplate.suggestedQuestions.map((question) => (
+                    <button
+                      key={question}
+                      type="button"
+                      onClick={() => handleSendMessage(question)}
+                      className="-mx-2.5 block w-[calc(100%+1.25rem)] cursor-pointer rounded-lg px-2.5 py-2 text-left text-[15px] text-muted transition-colors hover:bg-surface-cream-strong/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                      {question}
+                    </button>
+                  ))}
                 </div>
               )}
-
+  
               <div ref={messagesEndRef} />
             </div>
+            </div>
           )}
-        </div>
 
-        {/* Bottom Composer Dock */}
-        <ChatComposer
-          value={inputValue}
-          onChange={setInputValue}
-          onSubmit={handleSendMessage}
-          isLoading={isLoading}
-          onStop={handleStop}
-        />
+          <ChatComposer
+            value={inputValue}
+            onChange={setInputValue}
+            onSubmit={handleSendMessage}
+            isLoading={isLoading}
+            onStop={handleStop}
+            placeholder={isHome ? undefined : "Ask a follow-up"}
+            sourceLabel={isLive ? currentProviderConfig.name : "Portfolio answers"}
+            onOpenSettings={() => setIsSettingsOpen(true)}
+            note={
+              isHome
+                ? undefined
+                : isLive
+                  ? "AI answers can be wrong. Please double-check them."
+                  : "Answers come from Azeem's portfolio."
+            }
+          />
+
+          {isHome && <TopicShortcuts onSelectTopic={handleSelectFeaturedTopic} />}
+        </div>
       </div>
 
       {/* Settings & BYOK Modal */}

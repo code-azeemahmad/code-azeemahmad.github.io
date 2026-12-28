@@ -3,6 +3,7 @@
 Record notable user-visible changes, architecture changes, and release milestones. Keep entries newest first.
 
 ## Unreleased
+- Interface rebuilt to follow the claude.ai layout: centred greeting and message box with topic buttons, plain serif answers, a quiet text sidebar, softer charcoal and ivory palette, Newsreader and Hanken Grotesk type. All sparkles, stars and emojis removed.
 - Initial documentation baseline created.
 - Phase 1 (Project Foundation): Configured Astro static project, React 19 integration, TypeScript strict setup, Tailwind CSS v4, and verified static build output.
 - Legacy portfolio archived to `legacy/index.html` and custom domain `azeemahmad.me` configured for `dist/CNAME`.

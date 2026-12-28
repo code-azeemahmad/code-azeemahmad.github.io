@@ -95,7 +95,9 @@ export function useConversationManager() {
   const forkFeaturedTemplate = React.useCallback(
     (template: FeaturedChatTemplate): string => {
       // 1. If preloaded canonical template exists, select it directly
-      const preloaded = conversations.find(
+      // (before saved chats have loaded, the built-in list stands in, so no copy is made)
+      const known = conversations.length > 0 ? conversations : createPreloadedConversations();
+      const preloaded = known.find(
         (c) => c.featuredTopicId === template.id && c.isPreloaded
       );
       if (preloaded) {

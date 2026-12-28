@@ -23,24 +23,24 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ) => {
     // 8px radius (--rounded-md), focus ring in primary coral at 20% alpha
     const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-colors cursor-pointer select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc785c]/30 focus-visible:ring-offset-2 focus-visible:ring-offset-[#faf9f5] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.99]";
+      "inline-flex items-center justify-center font-medium transition-colors cursor-pointer select-none rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50 active:scale-[0.99]";
 
     const variantStyles = {
       // Primary coral CTA
       default:
-        "bg-[#cc785c] text-white hover:bg-[#a9583e] active:bg-[#a9583e] disabled:bg-[#e6dfd8] disabled:text-[#6c6a64] shadow-sm",
+        "bg-primary text-on-primary hover:bg-primary-active active:bg-primary-active disabled:bg-primary-disabled disabled:text-muted shadow-sm",
       // Secondary cream with hairline border
       secondary:
-        "bg-[#faf9f5] text-[#141413] hover:bg-[#efe9de] active:bg-[#e8e0d2] border border-[#e6dfd8] shadow-sm",
+        "bg-canvas text-ink hover:bg-surface-card active:bg-surface-cream-strong border border-hairline shadow-sm",
       // Outline with hairline border
       outline:
-        "border border-[#e6dfd8] bg-transparent text-[#141413] hover:bg-[#efe9de] hover:text-[#141413]",
+        "border border-hairline bg-transparent text-ink hover:bg-surface-card",
       // Ghost button
       ghost:
-        "bg-transparent text-[#6c6a64] hover:bg-[#efe9de] hover:text-[#141413]",
+        "bg-transparent text-muted hover:bg-surface-card hover:text-ink",
       // Destructive
       destructive:
-        "bg-[#c64545] text-white hover:bg-[#a33737] focus-visible:ring-[#c64545]",
+        "bg-error text-canvas hover:opacity-90 focus-visible:ring-error",
       // Secondary on dark surface
       dark:
         "bg-[#252320] text-[#faf9f5] hover:bg-[#181715] border border-[#3d3d3a]",

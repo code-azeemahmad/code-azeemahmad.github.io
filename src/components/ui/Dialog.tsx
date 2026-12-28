@@ -58,13 +58,13 @@ export function Dialog({
       {/* Content panel */}
       <div
         className={cn(
-          "relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-hairline bg-canvas p-4 sm:p-6 shadow-2xl transition-all text-ink",
+          "relative z-10 w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-hairline bg-canvas p-4 sm:p-6 shadow-2xl transition-all text-ink",
           className
         )}
       >
         <div className="flex items-start justify-between gap-4 mb-4">
           <div>
-            <h2 id="dialog-title" className="font-serif text-lg sm:text-xl font-medium tracking-tight text-ink">
+            <h2 id="dialog-title" className="font-serif text-2xl font-medium tracking-tight text-ink">
               {title}
             </h2>
             {description && (
