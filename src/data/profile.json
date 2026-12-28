@@ -1,6 +1,7 @@
 {
   "name": "Azeem Ahmad",
-  "headline": "Computer Science Student | Developer | Tech Enthusiast",
+  "headline": "Software Engineer | AI Engineering & Cloud Infrastructure",
+  "tagline": "I make end to end products, follow production practices and read official documentation.",
   "shortBio": "A Computer Science student passionate about technology, software development, and artificial intelligence, focused on building practical digital solutions.",
   "fullBio": "I'm Azeem Ahmad, a Computer Science student passionate about technology, software development, and artificial intelligence. I enjoy exploring new technologies, solving problems, and turning ideas into practical digital experiences.",
   "focusAreas": [
@@ -8,10 +9,23 @@
     "Artificial Intelligence",
     "Continuous Learning"
   ],
-  "location": "[PLACEHOLDER: Location]",
-  "email": "[PLACEHOLDER: Email Address]",
+  "email": "azeemahmadd9@gmail.com",
+  "phone": "+92 311 4454017",
   "website": "https://azeemahmad.me",
   "github": "https://github.com/code-azeemahmad",
-  "linkedin": "[PLACEHOLDER: LinkedIn Profile URL]",
-  "resumeUrl": "[PLACEHOLDER: Resume PDF Link]"
+  "linkedin": "https://www.linkedin.com/in/azeemahmadd/",
+  "socials": [
+    {
+      "label": "X",
+      "url": "https://x.com/azeemnadeemy"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/azeemahmad.me/"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@AzeemAhmad-v7o"
+    }
+  ]
 }

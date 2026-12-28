@@ -12,7 +12,7 @@
     {
       "id": "about-msg-2",
       "role": "assistant",
-      "content": "Azeem Ahmad is a Computer Science student and software developer passionate about building practical digital solutions and exploring modern technology.\n\nHis primary focus areas include:\n- **Software Development**: Crafting responsive, accessible web applications with TypeScript, React, Astro, and Tailwind CSS.\n- **Artificial Intelligence**: Investigating modern LLM capabilities, prompt workflows, and browser-first retrieval-augmented generation (RAG).\n- **Continuous Learning**: Deepening knowledge in computer science algorithms, system design, and emerging web standards.\n\nHe is enthusiastic about turning complex concepts into clean, functional digital experiences."
+      "content": "Azeem Ahmad is a software engineer working in AI engineering and cloud infrastructure, and a Computer Science student, passionate about building practical digital solutions and exploring modern technology.\n\nHis primary focus areas include:\n- **Software Development**: Crafting responsive, accessible web applications with TypeScript, React, Astro, and Tailwind CSS.\n- **Artificial Intelligence**: Investigating modern LLM capabilities, prompt workflows, and browser-first retrieval-augmented generation (RAG).\n- **Continuous Learning**: Deepening knowledge in computer science algorithms, system design, and emerging web standards.\n\nHe is enthusiastic about turning complex concepts into clean, functional digital experiences."
     }
   ],
   "suggestedQuestions": [

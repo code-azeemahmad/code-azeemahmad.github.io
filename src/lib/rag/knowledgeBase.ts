@@ -20,7 +20,7 @@ export function buildKnowledgeCorpus(): KnowledgeChunk[] {
     sourceId: "src/data/profile.json#overview",
     title: "About Azeem Ahmad",
     category: "biography",
-    content: `${profile.name} is a ${profile.headline}. ${profile.fullBio} Primary focus areas: ${profile.focusAreas.join(", ")}.`,
+    content: `${profile.name}, ${profile.headline}. ${profile.fullBio} Primary focus areas: ${profile.focusAreas.join(", ")}.`,
     keywords: [
       "azeem",
       "ahmad",
@@ -37,15 +37,29 @@ export function buildKnowledgeCorpus(): KnowledgeChunk[] {
     url: profile.website,
   });
 
+  const contactLines = [
+    profile.email && `- **Email:** [${profile.email}](mailto:${profile.email})`,
+    profile.phone && `- **Phone:** ${profile.phone}`,
+    profile.linkedin && `- **LinkedIn:** ${profile.linkedin}`,
+    `- **GitHub:** ${profile.github}`,
+    ...(profile.socials ?? []).map(({ label, url }) => `- **${label}:** ${url}`),
+    `- **Website:** ${profile.website}`,
+  ].filter(Boolean);
+
   corpus.push({
     id: "profile-contact",
     sourceId: "src/data/profile.json#contact",
     title: "Contact & Online Profiles",
     category: "contact",
-    content: `You can connect with ${profile.name} on his website at ${profile.website} or view his open-source code on GitHub at ${profile.github}. Location: ${profile.location || "Remote"}. Email: ${profile.email || "Contact via website or GitHub"}.`,
+    content: contactLines.join("\n"),
     keywords: [
       "contact",
       "email",
+      "phone",
+      "linkedin",
+      "instagram",
+      "youtube",
+      "twitter",
       "reach",
       "hire",
       "opportunity",

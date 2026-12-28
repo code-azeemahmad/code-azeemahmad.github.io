@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Briefcase, FolderGit2, GraduationCap, Mail, Wrench } from "lucide-react";
+import { profile } from "@/data";
 
 interface TopicShortcut {
   topicId: string;
@@ -30,9 +31,10 @@ export function WelcomeGreeting() {
       <h1 className="font-serif text-[2rem] leading-tight tracking-[-0.02em] text-ink sm:text-[2.5rem]">
         Hi, I'm Azeem Ahmad
       </h1>
-      <p className="mt-2 text-balance text-sm text-muted sm:text-[15px]">
-        Computer Science Student, AI Engineer, Tech Enthusiast
+      <p className="mt-2 text-balance text-[15px] font-medium text-body sm:text-base">
+        {profile.headline}
       </p>
+      <p className="mt-1.5 text-balance text-sm text-muted sm:text-[15px]">{profile.tagline}</p>
     </div>
   );
 }

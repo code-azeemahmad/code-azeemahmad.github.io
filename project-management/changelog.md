@@ -3,6 +3,7 @@
 Record notable user-visible changes, architecture changes, and release milestones. Keep entries newest first.
 
 ## Unreleased
+- New headline and tagline on the home screen. Added email, phone, LinkedIn, X, Instagram and YouTube to the contact topic and the assistant's answers, and removed the contact placeholders.
 - Added four projects (ClientFlow SaaS, Semantic Cache & Guardrail Proxy, WebhookGuard, Dvalin OS), each opening with the problem it solves, and removed the project placeholder. The assistant now lists every project, finds one by name, and answers from its best match.
 - Interface rebuilt to follow the claude.ai layout: centred greeting and message box with topic buttons, plain serif answers, a quiet text sidebar, softer charcoal and ivory palette, Newsreader and Hanken Grotesk type. All sparkles, stars and emojis removed.
 - Initial documentation baseline created.

@@ -61,7 +61,7 @@ const CATEGORY_TRIGGERS: Record<string, string[]> = {
   products: ["product", "products", "engine", "template", "platform"],
   skills: ["skill", "skills", "stack", "technology", "technologies", "framework", "frameworks", "language", "languages", "tool", "tools", "library"],
   experience: ["experience", "work", "job", "career", "employment", "history", "role", "responsibilities"],
-  contact: ["contact", "email", "reach", "hire", "message", "collaborate", "social", "connect", "github", "linkedin", "links"],
+  contact: ["contact", "email", "reach", "hire", "message", "collaborate", "social", "connect", "github", "linkedin", "links", "phone", "instagram", "youtube", "twitter"],
   biography: ["about", "bio", "biography", "background", "who is", "overview", "journey", "interests"],
 };
 

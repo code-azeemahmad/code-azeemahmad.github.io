@@ -1,14 +1,17 @@
 export interface Profile {
   name: string;
   headline: string;
+  tagline: string;
   shortBio: string;
   fullBio: string;
   focusAreas: string[];
   location?: string;
   email?: string;
+  phone?: string;
   website: string;
   github: string;
   linkedin?: string;
+  socials?: { label: string; url: string }[];
   resumeUrl?: string;
 }
 
