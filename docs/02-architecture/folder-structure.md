@@ -1,50 +1,28 @@
 # Application Folder Structure
 
-The following is the target application structure. Adapt it to the actual scaffold and avoid creating empty folders without a current use.
-
 ```text
-ai-portfolio/
-├── .agents/
-│   ├── rules/
-│   └── workflows/
+├── .claude/              # Claude Code rules, skills and settings
+├── .github/workflows/    # Checks run on GitHub
+├── api/chat.py           # Vercel entry point for the chat backend
+├── backend/              # FastAPI chat backend and its tests
 ├── docs/
 ├── project-management/
 ├── public/
-│   ├── images/
-│   ├── icons/
-│   └── documents/
-│       └── resume.pdf
 ├── src/
-│   ├── components/
-│   │   ├── astro/
-│   │   ├── chat/
-│   │   │   ├── sidebar/
-│   │   │   ├── messages/
-│   │   │   ├── input/
-│   │   │   └── welcome/
-│   │   └── ui/
-│   ├── layouts/
-│   ├── pages/
-│   ├── content/
-│   │   └── portfolio/
-│   ├── data/
-│   │   └── featured-chats/
+│   ├── components/       # chat/ (workspace) and ui/ (shared controls)
+│   ├── content/portfolio/  # Readable copy of the portfolio facts
+│   ├── data/             # Portfolio facts and featured-chats/ topics
 │   ├── hooks/
-│   ├── lib/
-│   │   ├── ai/
-│   │   ├── rag/
-│   │   ├── storage/
-│   │   └── utils/
+│   ├── layouts/
+│   ├── lib/              # ai/, rag/ and storage/
+│   ├── pages/
 │   ├── styles/
 │   └── types/
-├── tests/
+├── tests/                # Site tests
+├── CLAUDE.md             # Instructions for Claude Code
+├── DESIGN.md
 ├── astro.config.mjs
-├── package.json
-├── tsconfig.json
-├── AGENTS.md
-├── GEMINI.md
-├── CLAUDE.md
-└── README.md
+└── vercel.json
 ```
 
 ## Rules
@@ -53,4 +31,4 @@ ai-portfolio/
 - Keep provider-specific code inside `src/lib/ai/`.
 - Keep retrieval code inside `src/lib/rag/`.
 - Keep browser persistence behind a storage module.
-- Do not create `backend/`, `database/`, or `auth/` directories for the initial static version.
+- Keep server code inside `backend/`. Do not add `database/` or `auth/` directories.
