@@ -18,8 +18,5 @@ The following items must be confirmed before the relevant implementation tasks.
 - [ ] Whether keys remain memory-only (recommended) or optional browser persistence is desired.
 - [ ] Whether general AI questions are in scope or the assistant should focus on portfolio questions.
 
-## GitHub Pages
-- [ ] GitHub username/organization.
-- [ ] Repository name.
-- [ ] User/organization site, project site, or custom domain.
-- [ ] Public deployment URL.
+## Hosting
+- [x] Vercel, at the custom domain `https://azeemahmad.me` (ADR-007).

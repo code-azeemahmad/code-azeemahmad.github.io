@@ -82,7 +82,7 @@
     "role": "Lead Architect and Developer",
     "technologies": ["Astro", "React", "TypeScript", "Tailwind CSS", "Client-side RAG"],
     "outcomes": [
-      "Sub-second initial page load with 100% static output for GitHub Pages",
+      "Sub-second initial page load with 100% static output",
       "Interactive conversational interface without requiring an API key for portfolio exploration"
     ],
     "repository": "https://github.com/code-azeemahmad/code-azeemahmad.github.io",

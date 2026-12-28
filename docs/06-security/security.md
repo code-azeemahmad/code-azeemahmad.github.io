@@ -33,7 +33,7 @@ Explain that:
 - Provider billing, retention, and data processing are governed by that provider.
 
 ## Static hosting
-- GitHub Pages has no private runtime environment for this site.
+- The site is deployed as static files, with no private runtime.
 - Do not add server-only routes or assume build secrets remain private after bundling.
 - Keep dependencies updated and review security advisories.
 

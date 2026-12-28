@@ -6,7 +6,7 @@
     "audience": "Developers, technical creators, and computer science students",
     "contribution": "Core creator and open-source maintainer",
     "features": [
-      "Zero-backend static GitHub Pages compatibility",
+      "Fully static, with no backend",
       "Local in-browser conversation persistence",
       "BYOK privacy model for direct client-to-provider AI requests"
     ],

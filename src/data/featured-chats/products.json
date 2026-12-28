@@ -12,7 +12,7 @@
     {
       "id": "prod-msg-2",
       "role": "assistant",
-      "content": "Azeem's primary open-source product initiative is the **Conversational AI Portfolio Engine**:\n\n- **Product**: Conversational AI Portfolio Engine\n- **Audience**: Software engineers, tech creators, and CS students looking for a modern alternative to traditional CV sites.\n- **Key Features**:\n  1. Fully static architecture optimized for free, zero-config deployment on GitHub Pages.\n  2. Browser-native persistence preserving conversation history without user tracking or backend databases.\n  3. Bring-Your-Own-Key (BYOK) privacy model enabling live AI responses via direct browser-to-provider API calls.\n- **Status**: Active and maintained at `https://github.com/code-azeemahmad/code-azeemahmad.github.io`."
+      "content": "Azeem's primary open-source product initiative is the **Conversational AI Portfolio Engine**:\n\n- **Product**: Conversational AI Portfolio Engine\n- **Audience**: Software engineers, tech creators, and CS students looking for a modern alternative to traditional CV sites.\n- **Key Features**:\n  1. Fully static architecture optimized for free static hosting.\n  2. Browser-native persistence preserving conversation history without user tracking or backend databases.\n  3. Bring-Your-Own-Key (BYOK) privacy model enabling live AI responses via direct browser-to-provider API calls.\n- **Status**: Active and maintained at `https://github.com/code-azeemahmad/code-azeemahmad.github.io`."
     }
   ],
   "suggestedQuestions": [

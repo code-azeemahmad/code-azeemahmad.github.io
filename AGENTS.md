@@ -10,7 +10,7 @@ Build a static AI portfolio using Astro + React Islands + TypeScript. The experi
 - `docs/02-architecture/tech-stack.md`
 - `docs/03-experience/design.md`
 - `docs/06-security/security.md`
-- `docs/08-deployment/github-pages.md`
+- `docs/08-deployment/vercel.md`
 - `project-management/roadmap.md`
 
 For a task in a specific area, also read its relevant document under `docs/`.
@@ -19,7 +19,7 @@ For a task in a specific area, also read its relevant document under `docs/`.
 1. Astro owns static pages, routing, layouts, SEO, and static content.
 2. React owns the interactive chat workspace. Keep the main chat workspace as one React island unless there is a documented reason to split it.
 3. Use TypeScript and preserve strict typing.
-4. Keep the site deployable as static output on GitHub Pages.
+4. Keep the site deployable as static output on Vercel.
 5. Do not add a backend, database, authentication server, Docker stack, or server-only API routes.
 6. Do not add PostgreSQL, pgvector, Qdrant, Redis, SQLAlchemy, FastAPI, LangChain, or LlamaIndex unless the owner explicitly changes the architecture.
 7. Store portfolio facts in source-controlled Markdown/JSON content. Do not fabricate personal facts.

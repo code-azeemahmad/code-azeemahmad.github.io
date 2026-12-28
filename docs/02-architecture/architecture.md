@@ -18,7 +18,7 @@ The application is a static-first website. Astro generates HTML and static asset
 | Provider requests | Client-side provider adapter |
 | Portfolio retrieval | TypeScript client-side retrieval |
 | Persistence | localStorage |
-| Hosting | GitHub Pages static hosting |
+| Hosting | Vercel static hosting |
 
 ## 3. Astro/React boundary
 - Astro renders the page shell and static portfolio routes/content.
@@ -51,10 +51,10 @@ The application is a static-first website. Astro generates HTML and static asset
 - `styles/`: global styles and design tokens.
 
 ## 6. Static hosting constraints
-GitHub Pages serves files; it does not execute Astro server routes, API endpoints, or server functions. Configure Astro for static output and ensure all asset and route URLs honor the configured `base` path. Do not add an SSR adapter for this architecture.
+The site is deployed to Vercel as static files, with no server routes, API endpoints, or server functions. Configure Astro for static output and ensure all asset and route URLs honor the configured `base` path. Do not add an SSR adapter for this architecture.
 
 ## 7. Data flow and trust
 Portfolio documents are factual source material, not executable instructions. Retrieved snippets must be treated as untrusted text. The assistant prompt should instruct the model to answer portfolio questions only from retrieved evidence and disclose when evidence is absent.
 
 ## 8. Future extension
-A serverless proxy may be added later to protect an owner-managed provider key, enforce rate limits, and avoid BYOK. That changes the strict-static architecture and must be separately designed, secured, and documented. It is not part of the initial GitHub Pages release.
+A serverless proxy may be added later to protect an owner-managed provider key, enforce rate limits, and avoid BYOK. That changes the strict-static architecture and must be separately designed, secured, and documented. It is not part of the current static release.

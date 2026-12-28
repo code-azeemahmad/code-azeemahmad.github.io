@@ -40,8 +40,8 @@
 
 ### Static deployment
 - FR-040: Build with Astro static output.
-- FR-041: Deploy generated static assets to GitHub Pages.
-- FR-042: Support the correct GitHub Pages base path.
+- FR-041: Deploy generated static assets to Vercel.
+- FR-042: Support the correct base path.
 - FR-043: Do not rely on runtime server endpoints or server-side secrets.
 
 ## Non-functional requirements

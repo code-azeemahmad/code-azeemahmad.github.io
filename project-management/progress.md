@@ -6,6 +6,7 @@ Last updated: 2026-12-28
 Phase 8 & 9: Quality, Hardening & GitHub Pages Deployment (Completed & Verified) — Project Complete
 
 ## Completed
+- Moved hosting to Vercel with automatic deploys from `main` (`docs/08-deployment/vercel.md`).
 - Added ClientFlow SaaS, Semantic Cache & Guardrail Proxy, WebhookGuard and Dvalin OS from their repositories' own documentation, with tests in `tests/projects.test.ts`.
 - Inspected repository and preserved legacy single-page portfolio into `legacy/index.html`.
 - Added `.gitignore` ignoring build artifacts, caches, dependencies, and OS alternate data streams.

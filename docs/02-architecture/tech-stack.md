@@ -21,7 +21,7 @@
 | State | React hooks | Default state management |
 | Optional state library | Zustand | Add only if state complexity justifies it |
 | Persistence | localStorage | Browser-local conversations/settings |
-| Hosting | GitHub Pages | Static deployment |
+| Hosting | Vercel | Static deployment |
 
 ## Dependency selection rules
 - Check current official documentation and package compatibility before installing.

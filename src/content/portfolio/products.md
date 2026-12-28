@@ -4,7 +4,7 @@
 - Description: An open-source static template for software engineers to present their portfolio as an interactive ChatGPT-style assistant.
 - Audience: Developers, technical creators, and computer science students.
 - Owner's Contribution: Core creator and open-source maintainer.
-- Features: Static GitHub Pages compatibility, local conversation persistence, BYOK client-side AI integration.
+- Features: Fully static output, local conversation persistence, BYOK client-side AI integration.
 - Status: Active.
 - Website: https://azeemahmad.me
 - Documentation: https://github.com/code-azeemahmad/code-azeemahmad.github.io

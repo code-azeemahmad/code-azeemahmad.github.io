@@ -9,7 +9,7 @@ Record significant decisions here. Do not silently replace an accepted decision;
 - Consequence: Keep the chat state within the React island; keep static content and SEO in Astro.
 
 ## ADR-002: Static-only GitHub Pages deployment
-- Status: Accepted
+- Status: Hosting superseded by ADR-007; static-only output still applies
 - Decision: Initial deployment contains static assets only; no backend or server functions.
 - Reason: Simple hosting and no runtime infrastructure.
 - Consequence: No server-side secret storage or API proxy is available.
@@ -37,3 +37,9 @@ Record significant decisions here. Do not silently replace an accepted decision;
 - Decision: Featured conversation JSON files are templates; continuation creates a new local conversation.
 - Reason: Preserve the curated original for every visitor.
 - Consequence: Template data and visitor history use distinct types/storage paths.
+
+## ADR-007: Host on Vercel instead of GitHub Pages
+- Status: Accepted (2026-12-28)
+- Decision: Deploy the static site to Vercel from `main` and turn GitHub Pages off.
+- Reason: The owner chose Vercel, which can also run a small server function later, such as a chat endpoint that keeps an API key private.
+- Consequence: DNS points to Vercel, and GitHub Actions only runs checks. Adding a server function is a separate decision that needs its own ADR, rate limits and a spending cap.

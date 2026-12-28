@@ -2,7 +2,7 @@
 
 A modern, static-first, ChatGPT-inspired conversational portfolio website built with **Astro 7**, **React 19 Islands**, **TypeScript**, and **Tailwind CSS v4**.
 
-Designed for static hosting on **GitHub Pages** with **zero server backends**, **zero databases**, and strict client-side privacy.
+Hosted as a static site on **Vercel** with **zero server backends**, **zero databases**, and strict client-side privacy.
 
 🌐 **Live URL:** [https://azeemahmad.me](https://azeemahmad.me)  
 📦 **Repository:** [code-azeemahmad.github.io](https://github.com/code-azeemahmad/code-azeemahmad.github.io)
@@ -56,7 +56,7 @@ Designed for static hosting on **GitHub Pages** with **zero server backends**, *
 | **Markdown & Formatting** | [react-markdown](https://github.com/remarkjs/react-markdown), [remark-gfm](https://github.com/remarkjs/remark-gfm) |
 | **In-Browser RAG** | [Fuse.js](https://www.fusejs.io/) (Fuzzy search and retrieval ranking) |
 | **Language & Tooling** | TypeScript 5.7+ (strict mode), Node.js 22+, tsx |
-| **Deployment** | [GitHub Pages](https://pages.github.com/) via automated GitHub Actions |
+| **Deployment** | [Vercel](https://vercel.com/), deployed from `main` |
 
 ---
 
@@ -65,7 +65,7 @@ Designed for static hosting on **GitHub Pages** with **zero server backends**, *
 ```text
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml              # GitHub Actions static deployment workflow
+│       └── ci.yml                  # Type check, tests, and build on GitHub
 ├── docs/                           # Architecture, security, and product documentation
 │   ├── 01-product/                 # PRD and requirements
 │   ├── 02-architecture/           # Architecture, decisions, and tech stack
@@ -74,10 +74,9 @@ Designed for static hosting on **GitHub Pages** with **zero server backends**, *
 │   ├── 05-ai/                     # RAG pipeline and provider specifications
 │   ├── 06-security/               # Security and privacy architecture
 │   ├── 07-quality/                # Testing strategy and benchmarks
-│   └── 08-deployment/             # GitHub Pages deployment guide
+│   └── 08-deployment/             # Vercel deployment guide
 ├── project-management/             # Roadmap, task tracker, progress, and changelog
 ├── public/
-│   ├── CNAME                       # Custom domain (azeemahmad.me)
 │   └── favicon.svg                 # Site favicon
 ├── src/
 │   ├── components/
@@ -161,19 +160,9 @@ Test suites include:
 
 ---
 
-## 🚢 GitHub Pages Deployment
+## 🚢 Deployment
 
-The site is configured for automatic continuous deployment to GitHub Pages via **GitHub Actions**.
-
-### How It Works:
-1. Pushing to the `main` branch triggers `.github/workflows/deploy.yml`.
-2. The workflow installs dependencies, runs `npm run check`, executes `npm test`, builds the static site with `npm run build`, and publishes `dist/` directly to GitHub Pages using `actions/deploy-pages@v4`.
-3. The custom domain `azeemahmad.me` is served automatically via the root `CNAME` file located in `public/CNAME`.
-
-### Configuring GitHub Repository Settings:
-1. Navigate to **Settings** > **Pages** in the repository.
-2. Under **Build and deployment** > **Source**, select **GitHub Actions**.
-3. Under **Custom domain**, enter `azeemahmad.me` and verify DNS records with HTTPS enabled.
+Pushing to `main` deploys the site to Vercel after the tests, type check and build pass. Other branches get a preview URL. See [`docs/08-deployment/vercel.md`](docs/08-deployment/vercel.md) for the domain and rollback details.
 
 ---
 
