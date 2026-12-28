@@ -260,7 +260,7 @@ export function ChatApplication() {
               ))}
   
               {isLoading && !messages[messages.length - 1]?.content && (
-                <p className="animate-pulse font-serif text-[1.05rem] text-muted" role="status">
+                <p className="animate-pulse font-answer text-base text-muted" role="status">
                   {isLive
                     ? `Waiting for ${currentProviderConfig.name}...`
                     : "Searching the portfolio..."}

@@ -3,6 +3,8 @@
 Record notable user-visible changes, architecture changes, and release milestones. Keep entries newest first.
 
 ## Unreleased
+- Dark theme now uses neutral greys: `#1f1f1f` for the sidebar and `#191919` for the chat area.
+- Assistant answers now use Segoe UI, or the device's own system font where it is not installed.
 - The chat now gives live AI answers from Gemini through a FastAPI backend, with no key needed from visitors. It falls back to the built-in answers if the backend is unavailable.
 - Moved hosting from GitHub Pages to Vercel, keeping `azeemahmad.me`. Vercel runs the tests before each deploy; GitHub Actions now only runs checks.
 - Replaced the skills with Azeem's current list, grouped by area. General skills questions now return every group, and project answers no longer end with an unrelated tools list.

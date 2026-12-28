@@ -594,7 +594,8 @@ The site follows the layout of the claude.ai app, under Azeem's own name, photo 
 
 - **No sparkles, stars or emojis** in the interface.
 - **Home:** photo, greeting, message box, then a row of small topic buttons, all centred.
-- **Chat:** questions sit in a soft bubble on the right. Answers are plain serif text on the page, with no bubble or avatar.
+- **Chat:** questions sit in a soft bubble on the right. Answers are plain text on the page, with no bubble or avatar.
 - **Sidebar:** new chat, search, topics, then recent chats as plain text. Icons are grey.
 - **Coral** (`#c6613f`) is kept for the new chat and send buttons, and a readable tint of it for links and focus rings.
-- **Type:** Newsreader for the greeting and answers, Hanken Grotesk for the interface, JetBrains Mono for code.
+- **Dark theme:** neutral greys, with the chat area at `#191919` and the sidebar at `#1f1f1f`. The light theme stays warm ivory.
+- **Type:** Newsreader for the greeting, Segoe UI (or the device's system font) for answers, Hanken Grotesk for the interface, JetBrains Mono for code.

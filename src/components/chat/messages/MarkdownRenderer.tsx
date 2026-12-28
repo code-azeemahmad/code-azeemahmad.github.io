@@ -56,23 +56,23 @@ function isSafeUrl(url?: string): boolean {
 
 export function MarkdownRenderer({ content }: { content: string }) {
   return (
-    <div className="markdown-body space-y-2 font-serif tracking-normal text-[1.05rem] leading-[1.65] text-ink transition-colors">
+    <div className="markdown-body space-y-2 font-answer tracking-normal text-base leading-[1.65] text-ink transition-colors">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
           h1: ({ children }) => (
-            <h1 className="font-serif text-2xl font-medium text-ink tracking-tight mt-3.5 mb-2">
+            <h1 className="font-answer text-2xl font-semibold text-ink tracking-tight mt-3.5 mb-2">
               {children}
             </h1>
           ),
           h2: ({ children }) => (
-            <h2 className="font-serif text-xl font-medium text-ink tracking-tight mt-3 mb-1.5">
+            <h2 className="font-answer text-xl font-semibold text-ink tracking-tight mt-3 mb-1.5">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="font-serif text-xl font-medium text-ink tracking-tight mt-4 mb-2 first:mt-0">
+            <h3 className="font-answer text-xl font-semibold text-ink tracking-tight mt-4 mb-2 first:mt-0">
               {children}
             </h3>
           ),
@@ -106,7 +106,7 @@ export function MarkdownRenderer({ content }: { content: string }) {
           },
           table: ({ children }) => (
             <div className="overflow-x-auto my-3">
-              <table className="w-full border-collapse border border-hairline font-sans text-sm">
+              <table className="w-full border-collapse border border-hairline text-sm">
                 {children}
               </table>
             </div>

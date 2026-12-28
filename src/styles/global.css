@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  /* Default: Dark Theme (Claude Dark Product Chrome) */
-  --theme-canvas: #262624;
-  --theme-surface-soft: #1f1e1d;
-  --theme-surface-card: #30302d;
-  --theme-surface-card-hover: #393835;
-  --theme-surface-strong: #3d3c38;
-  --theme-hairline: #3e3d39;
-  --theme-hairline-soft: #363531;
+  /* Default: Dark Theme. Chat area is canvas, sidebar is surface-soft */
+  --theme-canvas: #191919;
+  --theme-surface-soft: #1f1f1f;
+  --theme-surface-card: #262626;
+  --theme-surface-card-hover: #2d2d2d;
+  --theme-surface-strong: #323232;
+  --theme-hairline: #303030;
+  --theme-hairline-soft: #2a2a2a;
   --theme-ink: #faf9f5;
   --theme-body: #dcd7cc;
   --theme-body-strong: #ede9e0;
@@ -17,11 +17,11 @@
   --theme-primary: #dd8262;
   --theme-primary-active: #eb9d81;
   --theme-primary-disabled: #4a4640;
-  --theme-code-bg: #1d1c1a;
-  --theme-code-header: #262624;
-  --theme-scrollbar-thumb: #4a4843;
-  --theme-scrollbar-hover: #5d5a54;
-  --theme-on-primary: #1d1c1a;
+  --theme-code-bg: #121212;
+  --theme-code-header: #1f1f1f;
+  --theme-scrollbar-thumb: #454545;
+  --theme-scrollbar-hover: #585858;
+  --theme-on-primary: #191919;
   --theme-olive: #a9bd8b;
   --theme-amber: #e3b06c;
   --theme-error: #f09a90;
@@ -87,6 +87,8 @@ html.light {
 
   --font-serif: "Newsreader", "Tiempos Headline", Georgia, "Times New Roman", serif;
   --font-sans: "Hanken Grotesk", "StyreneB", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Assistant answers: Segoe UI on Windows, the system font elsewhere */
+  --font-answer: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
