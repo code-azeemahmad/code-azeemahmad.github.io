@@ -1,4 +1,5 @@
 import { buildGroundedContext } from "./contextBuilder";
+import { SKILLS_OVERVIEW_ID } from "./knowledgeBase";
 import type { SourceCitation } from "@/types/rag";
 
 export interface GroundedResponse {
@@ -16,7 +17,7 @@ export function generateGroundedResponse(query: string): GroundedResponse {
   if (chunks.length === 0) {
     return {
       content:
-        "I couldn't find specific information matching your question in Azeem's published portfolio.\n\nYou can ask about:\n- **Projects**: ClientFlow, Semantic Cache & Guardrail Proxy, WebhookGuard and Dvalin OS\n- **Skills**: TypeScript, React, Astro, Tailwind CSS, Python\n- **Background**: Studies in Computer Science and software engineering\n- **Contact**: Website, GitHub, and collaboration channels",
+        "I couldn't find specific information matching your question in Azeem's published portfolio.\n\nYou can ask about:\n- **Projects**: ClientFlow, Semantic Cache & Guardrail Proxy, WebhookGuard and Dvalin OS\n- **Skills**: Full-stack, databases, AI engineering, cloud and system design\n- **Background**: Studies in Computer Science and software engineering\n- **Contact**: Website, GitHub, and collaboration channels",
       sources: [],
     };
   }
@@ -29,16 +30,16 @@ export function generateGroundedResponse(query: string): GroundedResponse {
   if (leadCategory === "projects") {
     const projChunk = chunks.find((c) => c.category === "projects");
     reply += `### ${projChunk?.title}\n\n${projChunk?.content}\n\n`;
-    if (chunks.some((c) => c.category === "skills")) {
-      const skillsChunk = chunks.find((c) => c.category === "skills");
-      reply += `\n\n### Associated Technologies\n\n${skillsChunk?.content}`;
-    }
   } else if (leadCategory === "skills") {
-    const skillChunks = chunks.filter((c) => c.category === "skills");
-    reply += `### Technical Skills & Stack\n\n`;
-    skillChunks.forEach((sc) => {
-      reply += `- ${sc.content}\n`;
-    });
+    // The overview already covers every group, so it stands alone
+    const overview = chunks.find((c) => c.id === SKILLS_OVERVIEW_ID);
+    const skillLines = overview
+      ? overview.content
+      : chunks
+          .filter((c) => c.category === "skills")
+          .map((c) => `- ${c.content}`)
+          .join("\n");
+    reply += `### Technical Skills & Stack\n\n${skillLines}`;
   } else if (leadCategory === "contact") {
     const contactChunk = chunks.find((c) => c.category === "contact");
     reply += `### How to Connect with Azeem\n\n${contactChunk?.content}`;

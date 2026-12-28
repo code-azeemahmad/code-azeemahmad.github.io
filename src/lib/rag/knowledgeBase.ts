@@ -8,6 +8,8 @@ import {
 } from "@/data";
 import type { KnowledgeChunk } from "@/types/rag";
 
+export const SKILLS_OVERVIEW_ID = "skills-overview";
+
 /**
  * Builds a deterministic corpus of knowledge chunks from verified portfolio data.
  */
@@ -140,7 +142,19 @@ export function buildKnowledgeCorpus(): KnowledgeChunk[] {
     });
   });
 
-  // 4. Skills Chunks
+  // 4. Skills Chunks: one overview, then one per group
+  corpus.push({
+    id: SKILLS_OVERVIEW_ID,
+    sourceId: "src/data/skills.json",
+    title: "Technical Skills & Stack",
+    category: "skills",
+    content: skills
+      .map((group) => `- **${group.category}**: ${group.skills.map((s) => s.name).join(", ")}`)
+      .join("\n"),
+    keywords: ["skill", "skills", "stack", "tech", "technology", "technologies", "tools"],
+    url: profile.website,
+  });
+
   skills.forEach((category) => {
     const skillList = category.skills
       .map((s) => `${s.name}${s.evidence ? ` (${s.evidence})` : ""}`)
@@ -151,15 +165,10 @@ export function buildKnowledgeCorpus(): KnowledgeChunk[] {
     corpus.push({
       id: `skills-${category.id}`,
       sourceId: `src/data/skills.json#${category.id}`,
-      title: `Skills: ${category.category}`,
+      title: category.category,
       category: "skills",
       content: `**${category.category}**: ${skillList}`,
       keywords: [
-        "skill",
-        "skills",
-        "stack",
-        "technologies",
-        "tools",
         category.category.toLowerCase(),
         ...category.skills.map((s) => s.name.toLowerCase()),
         ...tags,

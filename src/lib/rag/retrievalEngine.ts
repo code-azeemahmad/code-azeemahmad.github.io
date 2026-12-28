@@ -59,7 +59,7 @@ const CATEGORY_TRIGGERS: Record<string, string[]> = {
   education: ["education", "degree", "university", "college", "study", "studying", "bachelor", "coursework", "academic", "school"],
   projects: ["project", "projects", "built", "portfolio app", "application", "applications", "system"],
   products: ["product", "products", "engine", "template", "platform"],
-  skills: ["skill", "skills", "stack", "technology", "technologies", "framework", "frameworks", "language", "languages", "tool", "tools", "library"],
+  skills: ["skill", "skills", "stack", "technology", "technologies", "framework", "frameworks", "language", "languages", "tool", "tools", "library", "know"],
   experience: ["experience", "work", "job", "career", "employment", "history", "role", "responsibilities"],
   contact: ["contact", "email", "reach", "hire", "message", "collaborate", "social", "connect", "github", "linkedin", "links", "phone", "instagram", "youtube", "twitter"],
   biography: ["about", "bio", "biography", "background", "who is", "overview", "journey", "interests"],

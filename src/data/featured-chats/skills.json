@@ -1,23 +1,23 @@
 {
   "id": "skills",
   "title": "Technical Skills & Stack",
-  "description": "Programming languages, frameworks, AI tools, and development platforms",
+  "description": "Full-stack, databases, AI engineering, cloud and system design",
   "category": "Skills",
   "messages": [
     {
       "id": "skills-msg-1",
       "role": "user",
-      "content": "What are Azeem's core technical skills, programming languages, and tools?"
+      "content": "What are Azeem's technical skills?"
     },
     {
       "id": "skills-msg-2",
       "role": "assistant",
-      "content": "Azeem's technical skill set spans frontend engineering, modern web standards, and conversational AI tools:\n\n- **Languages**: TypeScript, JavaScript (ES6+), Python, HTML5, CSS3\n- **Frameworks & UI**: React, Astro (Static Site Generation), Tailwind CSS v4, Lucide React\n- **AI & Retrieval**: Prompt engineering, Conversational AI architecture, Client-side RAG, LLM provider connectivity (OpenAI, Gemini, Anthropic)\n- **Developer Tools**: Git, GitHub, GitHub Pages, Linux / Bash, npm, Vite\n- **Engineering Values**: Strict typing, accessible semantic HTML (WCAG AA), responsive mobile-first design, and clean architecture."
+      "content": "Azeem works across the full stack, from the interface to AI features and the infrastructure they run on.\n\n- **Languages**: TypeScript · JavaScript · Python\n- **Full-stack**: React · Next.js · Redux Toolkit · Tailwind CSS · Node.js · Express.js · FastAPI\n- **Databases**: PostgreSQL · MongoDB · MySQL · Qdrant\n- **AI engineering**: LangChain · LangGraph · LlamaIndex · RAG · AI agents\n- **Cloud & DevOps**: Linux · Docker · Kubernetes · AWS · GitHub Actions · CI/CD · Prometheus · Grafana\n- **System design**: Redis · Nginx · Caching · Rate limiting · Load balancing · Celery · CDN"
     }
   ],
   "suggestedQuestions": [
-    "What is your preferred tech stack for web apps?",
-    "How do you implement client-side RAG?",
-    "What are you currently learning?"
+    "What projects has Azeem built?",
+    "What does the Semantic Cache Proxy do?",
+    "How can I contact Azeem?"
   ]
 }
