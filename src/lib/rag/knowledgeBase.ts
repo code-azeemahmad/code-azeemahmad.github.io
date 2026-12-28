@@ -59,17 +59,36 @@ export function buildKnowledgeCorpus(): KnowledgeChunk[] {
     url: profile.website,
   });
 
-  // 2. Project Chunks
+  // 2. Project Chunks: one overview, then one per project
+  corpus.push({
+    id: "projects-overview",
+    sourceId: "src/data/projects.json",
+    title: "Projects Overview",
+    category: "projects",
+    content: projects
+      .map((proj) => `**${proj.name}**: ${proj.problem} ${proj.summary}`)
+      .join("\n\n"),
+    keywords: ["project", "projects", "software", "built", "build", "portfolio", "work"],
+    url: profile.github,
+  });
+
   projects.forEach((proj) => {
     const techStr = proj.technologies.join(", ");
     const outcomesStr = proj.outcomes ? proj.outcomes.join("; ") : "";
+    const links = [
+      proj.repository && `[Code](${proj.repository})`,
+      proj.demo && `[Live site](${proj.demo})`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
 
     corpus.push({
       id: `proj-${proj.id}`,
       sourceId: `src/data/projects.json#${proj.id}`,
       title: `Project: ${proj.name}`,
       category: "projects",
-      content: `**${proj.name}**: ${proj.summary}\n- Problem: ${proj.problem}\n- Solution: ${proj.solution}\n- Role: ${proj.role}\n- Technologies: ${techStr}\n- Key Outcomes: ${outcomesStr}`,
+      content: `${proj.problem}\n\n${proj.summary}\n\n- **How it works:** ${proj.solution}\n- **Role:** ${proj.role}\n- **Technologies:** ${techStr}\n- **Key outcomes:** ${outcomesStr}\n- **Links:** ${links}`,
+      names: [proj.name, ...(proj.aliases ?? [])],
       keywords: [
         "project",
         "portfolio",

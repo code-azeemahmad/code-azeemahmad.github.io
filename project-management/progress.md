@@ -1,11 +1,12 @@
 # Project Progress
 
-Last updated: 2026-11-17
+Last updated: 2026-12-28
 
 ## Current phase
 Phase 8 & 9: Quality, Hardening & GitHub Pages Deployment (Completed & Verified) — Project Complete
 
 ## Completed
+- Added ClientFlow SaaS, Semantic Cache & Guardrail Proxy, WebhookGuard and Dvalin OS from their repositories' own documentation, with tests in `tests/projects.test.ts`.
 - Inspected repository and preserved legacy single-page portfolio into `legacy/index.html`.
 - Added `.gitignore` ignoring build artifacts, caches, dependencies, and OS alternate data streams.
 - Configured `package.json` with Astro 7, React 19, Tailwind CSS v4 (`@tailwindcss/vite`), and TypeScript strict tooling.

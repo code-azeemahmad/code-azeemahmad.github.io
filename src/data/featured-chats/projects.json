@@ -7,17 +7,17 @@
     {
       "id": "proj-msg-1",
       "role": "user",
-      "content": "What software projects has Azeem built and what technologies were used?"
+      "content": "What projects has Azeem built, and what problems do they solve?"
     },
     {
       "id": "proj-msg-2",
       "role": "assistant",
-      "content": "Azeem has engineered several web and AI applications, with a key highlight being the **Conversational AI Portfolio**:\n\n- **Project**: Conversational AI Portfolio (`azeemahmad.me`)\n- **Problem**: Traditional portfolio websites are static and passive, requiring manual navigation to find answers.\n- **Solution**: Developed a static-first ChatGPT-style application built with Astro and React islands. It features client-side retrieval across portfolio documents and optional BYOK live LLM connectivity.\n- **Tech Stack**: Astro, React 19, TypeScript, Tailwind CSS v4, Lucide React, and client-side RAG.\n- **Key Outcomes**: 100% static output for GitHub Pages, zero server-side maintenance, and instantaneous exploration of portfolio facts without requiring an API key.\n\nAdditional verified software projects will be cataloged as they are published to his GitHub profile."
+      "content": "Each of these projects started with a problem worth solving.\n\n### ClientFlow SaaS\n\nEvery quarter, small accounting firms lose hours chasing clients for the same missing bank statements and receipts, through emails, spreadsheets and portals whose passwords nobody remembers.\n\nClientFlow does the chasing for them. The firm sends a checklist, clients upload from their phone without an account, AI checks that each file is the right document for the right period, and reminders list only what is still missing.\n\n**Built with:** Next.js, React, TypeScript, FastAPI, PostgreSQL, Celery\n\n[Code](https://github.com/code-azeemahmad/clientflow)\n\n### Semantic Cache & Guardrail Proxy\n\nAsk a language model the same question in different words and it does all the slow work again. Meanwhile, nothing stops personal data or a prompt injection from reaching it.\n\nThis gateway sits between an app and its local LLM and fixes both. It recognises repeated questions by meaning and answers them from cache, screens every request, and switches to a backup model when the main one fails. Apps using the OpenAI SDK change only the base URL and API key.\n\n**Built with:** Python, FastAPI, Redis, Qdrant, PostgreSQL, Ollama\n\n[Code](https://github.com/code-azeemahmad/Semantic-Cache-Guardrail-Proxy)\n\n### WebhookGuard\n\nA customer pays, Stripe sends the webhook, and your server happens to be down for a minute. Now an order may be missing, and there is little to show what went wrong.\n\nWebhookGuard stands between webhook senders and your app so that events survive the outage. It saves each webhook before acknowledging it, retries failed deliveries, records every attempt, and lets you replay an event from a dashboard.\n\n**Built with:** Python, FastAPI, PostgreSQL, Redis, Celery, Next.js\n\n[Code](https://github.com/code-azeemahmad/webhookguard)\n\n### Dvalin OS (WebOS)\n\nThe best way to learn how an operating system works is to experiment on one, but that usually means installing a virtual machine or risking your own computer.\n\nDvalin OS boots real Linux inside a browser tab, with nothing to install. The terminal is not a simulation: every command runs on an actual Linux kernel, inside a retro desktop with 20 guided experiments on processes, memory, files and more.\n\n**Built with:** TypeScript, React, WebAssembly, v86, Linux, xterm.js\n\n[Code](https://github.com/code-azeemahmad/dvalin) · [Try it live](https://dvalin.azeemahmad.me)\n\n### Conversational AI Portfolio\n\nThis site. Traditional portfolios are static and passive, making it tedious for recruiters and clients to find specific information quickly. Here, you can just ask.\n\n[Code](https://github.com/code-azeemahmad/code-azeemahmad.github.io)"
     }
   ],
   "suggestedQuestions": [
-    "What challenges were solved during the AI portfolio build?",
-    "Where can I find the GitHub repository?",
-    "What other projects are planned?"
+    "How does WebhookGuard avoid losing webhooks?",
+    "How fast is the Semantic Cache Proxy?",
+    "How does Dvalin OS run Linux in a browser?"
   ]
 }

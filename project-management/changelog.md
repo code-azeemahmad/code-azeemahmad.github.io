@@ -3,6 +3,7 @@
 Record notable user-visible changes, architecture changes, and release milestones. Keep entries newest first.
 
 ## Unreleased
+- Added four projects (ClientFlow SaaS, Semantic Cache & Guardrail Proxy, WebhookGuard, Dvalin OS), each opening with the problem it solves, and removed the project placeholder. The assistant now lists every project, finds one by name, and answers from its best match.
 - Interface rebuilt to follow the claude.ai layout: centred greeting and message box with topic buttons, plain serif answers, a quiet text sidebar, softer charcoal and ivory palette, Newsreader and Hanken Grotesk type. All sparkles, stars and emojis removed.
 - Initial documentation baseline created.
 - Phase 1 (Project Foundation): Configured Astro static project, React 19 integration, TypeScript strict setup, Tailwind CSS v4, and verified static build output.

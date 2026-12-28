@@ -39,6 +39,19 @@ export function normalizeQuery(query: string): string {
     .trim();
 }
 
+/** Scores run from 0 (best) to 1, so subtracting 1 puts a chunk the query names ahead of the rest. */
+const NAMED_SUBJECT_BONUS = 1;
+
+/** Ignores spacing and punctuation, so "Webhook Guard" matches "WebhookGuard". */
+function compactName(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function mentionsSubject(query: string, chunk: KnowledgeChunk): boolean {
+  const compactQuery = compactName(query);
+  return (chunk.names ?? []).some((name) => compactQuery.includes(compactName(name)));
+}
+
 /**
  * Category intent triggers.
  */
@@ -124,6 +137,10 @@ export function retrieveRelevantChunks(
 
     if (tokenMatches > 0) {
       score *= Math.pow(0.8, tokenMatches);
+    }
+
+    if (mentionsSubject(query, chunk)) {
+      score -= NAMED_SUBJECT_BONUS;
     }
 
     return {

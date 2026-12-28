@@ -14,6 +14,8 @@ export interface KnowledgeChunk {
   category: KnowledgeCategory;
   content: string;
   keywords: string[];
+  /** Names that identify this chunk's subject when a query mentions one. */
+  names?: string[];
   url?: string;
 }
 

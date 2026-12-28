@@ -15,6 +15,8 @@ export interface Profile {
 export interface Project {
   id: string;
   name: string;
+  /** Other names visitors may use for the project. */
+  aliases?: string[];
   summary: string;
   problem: string;
   solution: string;
