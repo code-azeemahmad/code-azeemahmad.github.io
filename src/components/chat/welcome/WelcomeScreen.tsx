@@ -34,7 +34,6 @@ export function WelcomeGreeting() {
       <p className="mt-2 text-balance text-[15px] font-medium text-body sm:text-base">
         {profile.headline}
       </p>
-      <p className="mt-1.5 text-balance text-sm text-muted sm:text-[15px]">{profile.tagline}</p>
     </div>
   );
 }
@@ -43,24 +42,27 @@ export interface TopicShortcutsProps {
   onSelectTopic: (topicId: string) => void;
 }
 
-/** Topic buttons shown below the message box on the home screen */
+/** Topic buttons and tagline shown below the message box on the home screen */
 export function TopicShortcuts({ onSelectTopic }: TopicShortcutsProps) {
   return (
-    <nav
-      className="mx-auto mb-auto flex w-full max-w-3xl shrink-0 flex-wrap justify-center gap-2 px-4 pb-16 pt-1"
-      aria-label="Portfolio topics"
-    >
-      {TOPIC_SHORTCUTS.map(({ topicId, label, icon: Icon }) => (
-        <button
-          key={topicId}
-          type="button"
-          onClick={() => onSelectTopic(topicId)}
-          className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-hairline px-3 text-sm text-body transition-colors hover:bg-surface-cream-strong/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-          <Icon className="size-4 text-muted" />
-          {label}
-        </button>
-      ))}
-    </nav>
+    <div className="mx-auto mb-auto w-full max-w-3xl shrink-0 px-4 pb-16 pt-1">
+      <nav
+        className="flex flex-wrap justify-center gap-2"
+        aria-label="Portfolio topics"
+      >
+        {TOPIC_SHORTCUTS.map(({ topicId, label, icon: Icon }) => (
+          <button
+            key={topicId}
+            type="button"
+            onClick={() => onSelectTopic(topicId)}
+            className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-hairline px-3 text-sm text-body transition-colors hover:bg-surface-cream-strong/60 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <Icon className="size-4 text-muted" />
+            {label}
+          </button>
+        ))}
+      </nav>
+      <p className="mt-5 text-balance text-center text-sm text-muted sm:text-[15px]">{profile.tagline}</p>
+    </div>
   );
 }
